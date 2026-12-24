@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
-
 import 'bindings/app_binding.dart';
 import 'core/localization/app_translations.dart';
 import 'core/storage/storage_keys.dart';

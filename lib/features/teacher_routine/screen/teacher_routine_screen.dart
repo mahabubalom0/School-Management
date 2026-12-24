@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
 import '../../../core/core.dart';
 import '../controller/teacher_routine_controller.dart';
 import '../widgets/teacher_routine_item.dart';

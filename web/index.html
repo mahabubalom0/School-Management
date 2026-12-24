@@ -1,39 +1,1436 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="light">
 <head>
-  <!--
-    If you are serving your web global in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-    //what the build web  page in html 
-  -->
-  <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="School Management System — Complete Academic Portal for Teachers, Students, and Administration">
+  <meta name="theme-color" content="#144BB8">
+  <title>School Management | Academic Portal</title>
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="file_uploader">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>file_uploader</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+
+  <!-- ====================================================================
+       1. SPLASH SCREEN (matches Flutter SplashScreen)
+       ==================================================================== -->
+  <section id="view-splash" class="standalone-view">
+    <div class="splash-stage">
+      <div class="splash-orb-top"></div>
+      <div class="splash-orb-accent"></div>
+
+      <div class="splash-crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+          <path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/>
+          <path d="M22 10v6"/>
+        </svg>
+      </div>
+
+      <h1 class="splash-title" data-i18n="app_name">School Management</h1>
+      <p class="splash-subtitle" data-i18n="splash_subtitle">Complete Academic Suite for Teachers, Students &amp; Administration</p>
+
+      <div class="splash-progress"><div class="splash-progress-bar"></div></div>
+
+      <div class="splash-actions">
+        <button class="btn btn-primary" onclick="goStandalone('onboarding')" data-i18n="get_started">Get Started</button>
+        <button class="btn btn-outline" onclick="enterWorkspace('teacher', 'teacher-dashboard')" data-i18n="quick_teacher">Teacher Demo</button>
+        <button class="btn btn-outline" onclick="enterWorkspace('student', 'student-dashboard')" data-i18n="quick_student">Student Demo</button>
+      </div>
+
+      <div class="splash-wave-bottom">
+        <span data-i18n="powered_by">Powered by: School Management Portal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       2. ONBOARDING / ROLE SELECTION (matches OnboardingScreen)
+       ==================================================================== -->
+  <section id="view-onboarding" class="standalone-view hidden">
+    <div class="auth-card wide">
+      <div class="curved-top-header">
+        <div class="curved-top-bg"></div>
+        <div class="curved-top-left">
+          <button class="icon-pill-btn" onclick="goStandalone('splash')">← Splash</button>
+        </div>
+        <div class="curved-top-action">
+          <button class="icon-pill-btn" onclick="toggleTheme()">Theme</button>
+          <button class="icon-pill-btn" onclick="toggleLanguage()" id="onb-lang-btn">বাংলা</button>
+        </div>
+        <div class="curved-top-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+            <path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <div class="auth-heading">
+          <h1 data-i18n="choose_your_option">Choose your option</h1>
+          <p data-i18n="choose_option_sub">Select your portal role to explore all application screens</p>
+        </div>
+
+        <div class="role-grid">
+          <button class="role-card" onclick="goStandalone('login', 'student')">
+            <div class="role-card-icon student">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>
+            </div>
+            <h3 data-i18n="student">Student</h3>
+            <span>Homework, Results, Q&amp;A, Routine &amp; Quiz</span>
+          </button>
+
+          <button class="role-card" onclick="enterWorkspace('teacher', 'teacher-dashboard')">
+            <div class="role-card-icon teacher">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 data-i18n="teacher">Teacher</h3>
+            <span>Attendance, Marks, Homework, Notices &amp; Students</span>
+          </button>
+
+          <button class="role-card" onclick="enterWorkspace('student', 'student-dashboard')">
+            <div class="role-card-icon guest">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3 data-i18n="guest">Guest</h3>
+            <span>Preview Academic Information &amp; Public Notices</span>
+          </button>
+        </div>
+
+        <div style="text-align:center;">
+          <button class="btn btn-soft" onclick="goStandalone('login')">Sign In with Account</button>
+          <button class="btn btn-outline" style="margin-left:8px;" onclick="goStandalone('register')">Create Student Account</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       3. LOGIN SCREEN (matches LoginScreen)
+       ==================================================================== -->
+  <section id="view-login" class="standalone-view hidden">
+    <div class="auth-card">
+      <div class="curved-top-header">
+        <div class="curved-top-bg"></div>
+        <div class="curved-top-left">
+          <button class="icon-pill-btn" onclick="goStandalone('onboarding')">← Back</button>
+        </div>
+        <div class="curved-top-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <div class="auth-heading">
+          <h1 data-i18n="welcome_back">Welcome Back!</h1>
+          <p data-i18n="login_to_continue">Welcome back! Log in to your account</p>
+        </div>
+
+        <div class="demo-quick-bar">
+          <p>Quick Portal Access:</p>
+          <div class="demo-quick-btns">
+            <button type="button" class="btn btn-primary btn-sm" onclick="enterWorkspace('teacher', 'teacher-dashboard')">Teacher</button>
+            <button type="button" class="btn btn-teal btn-sm" onclick="enterWorkspace('student', 'student-dashboard')">Student</button>
+          </div>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-username" data-i18n="email">Email</label>
+            <input id="login-username" class="form-control" type="email" placeholder="Enter Your Email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password" data-i18n="password">Password</label>
+            <input id="login-password" class="form-control" type="password" placeholder="Enter Your Password" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-role">Portal Role</label>
+            <select id="login-role" class="form-control">
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+            </select>
+          </div>
+          <button id="login-submit-btn" type="submit" class="btn btn-primary btn-block" style="margin-top:8px;" data-i18n="login">Log In</button>
+        </form>
+
+        <p style="text-align:center; margin-top:20px; font-size:0.88rem; color:var(--text-secondary);">
+          <span data-i18n="dont_have_account">Don't have an account?</span>
+          <button type="button" style="color:var(--accent-red); font-weight:800; margin-left:4px;" onclick="goStandalone('register')" data-i18n="sign_up">Sign Up</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       4. REGISTER SCREEN (matches RegisterScreen with all exact fields)
+       ==================================================================== -->
+  <section id="view-register" class="standalone-view hidden">
+    <div class="auth-card wide">
+      <div class="curved-top-header">
+        <div class="curved-top-bg"></div>
+        <div class="curved-top-left">
+          <button class="icon-pill-btn" onclick="goStandalone('login')">← Login</button>
+        </div>
+        <div class="curved-top-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="8.5" cy="7" r="4"/>
+            <line x1="20" y1="8" x2="20" y2="14"/>
+            <line x1="23" y1="11" x2="17" y2="11"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <div class="auth-heading">
+          <h1 data-i18n="register">Register</h1>
+          <p>Create your student account to access classes, homework, results &amp; solutions</p>
+        </div>
+
+        <form id="register-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input id="reg-name" class="form-control" type="text" placeholder="Enter Your Name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input id="reg-email" class="form-control" type="email" placeholder="Enter Your Email" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input id="reg-password" class="form-control" type="password" placeholder="Enter Your Password (min 8 chars)" minlength="8" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Class / Semester</label>
+              <select id="reg-class" class="form-control" required>
+                <option value="">Enter Your Class</option>
+                <option value="1st">1st Semester</option>
+                <option value="2nd">2nd Semester</option>
+                <option value="3rd">3rd Semester</option>
+                <option value="4th">4th Semester</option>
+                <option value="5th">5th Semester</option>
+                <option value="6th">6th Semester</option>
+                <option value="7th">7th Semester</option>
+                <option value="8th">8th Semester</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Section</label>
+              <select id="reg-section" class="form-control" required>
+                <option value="">Enter Your Section</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Roll No</label>
+              <input id="reg-roll" class="form-control" type="text" placeholder="Enter Your Roll No" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Group / Department</label>
+              <input id="reg-group" class="form-control" type="text" placeholder="Enter Your Group (e.g. Computer Science)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <select id="reg-gender" class="form-control" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Address</label>
+              <input id="reg-address" class="form-control" type="text" placeholder="Enter Your Address" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:20px;" data-i18n="sign_up">Sign Up</button>
+        </form>
+
+        <p style="text-align:center; margin-top:18px; font-size:0.88rem; color:var(--text-secondary);">
+          <span data-i18n="already_have_account">Already have an account?</span>
+          <button type="button" style="color:var(--accent-red); font-weight:800; margin-left:4px;" onclick="goStandalone('login')" data-i18n="login">Log In</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       MAIN WORKSPACE SHELL (All Teacher, Student & Shared App Screens)
+       ==================================================================== -->
+  <div id="app-workspace" class="app-shell hidden">
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+            <path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/>
+          </svg>
+        </div>
+        <div>
+          <h2 data-i18n="app_name">School Management</h2>
+          <p>Academic Control Suite</p>
+        </div>
+      </div>
+
+      <!-- Instant Role Switcher (Teacher <-> Student) -->
+      <div class="role-switcher-wrap">
+        <div class="role-switcher">
+          <button id="switch-teacher" class="role-switch-btn active" onclick="switchRole('teacher')">Teacher</button>
+          <button id="switch-student" class="role-switch-btn" onclick="switchRole('student')">Student</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Navigation Menu -->
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-chip">
+          <div class="user-avatar-sm" id="sidebar-avatar">MA</div>
+          <div class="user-meta">
+            <div class="user-name" id="sidebar-user-name">Md Mahabub Alam</div>
+            <div class="user-role" id="sidebar-user-role">Teacher Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="goStandalone('onboarding')">Role Screen</button>
+          <button class="btn btn-danger-soft btn-sm" style="flex:1;" onclick="openLogoutModal()">Log Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Panel -->
+    <div class="main-area">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" onclick="toggleSidebar(true)" aria-label="Open Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <h1 id="topbar-title">Teacher Dashboard</h1>
+            <span id="topbar-subtitle">School Management Portal • All Screens</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="db-status-pill" class="db-status-pill connecting" title="Supabase Database Connection">
+            <span class="db-dot"></span>
+            <span id="db-status-text">Connecting DB...</span>
+          </div>
+          <button class="topbar-icon-btn" onclick="syncAllFromSupabase(true)" title="Refresh Live Data from Supabase" aria-label="Refresh Data">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+          <button class="topbar-chip-btn" onclick="toggleLanguage()" id="topbar-lang-btn">🌐 EN / বাংলা</button>
+          <button class="topbar-icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+            <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="topbar-icon-btn" onclick="navigate('profile')" title="Profile & Settings" aria-label="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- All Application Screens -->
+      <main class="content-wrap">
+
+        <!-- ================================================================
+             5. TEACHER DASHBOARD (matches TeacherDashbordScreen)
+             ================================================================ -->
+        <section id="screen-teacher-dashboard" class="screen">
+          <div class="welcome-hero">
+            <div class="welcome-hero-text">
+              <div class="welcome-pill">Teacher Control Center</div>
+              <h2 data-i18n="welcome_back">Welcome Back!</h2>
+              <div class="lead" data-i18n="stay_updated_academic">Stay updated with your academic activities.</div>
+              <p data-i18n="dashboard_message">Here you can find your daily classes, upcoming assignments, and important school announcements. Keep up the great work!</p>
+            </div>
+            <div class="welcome-hero-crest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <div>
+                <div class="kpi-value" id="kpi-total-students">0</div>
+                <div class="kpi-label">Total Students</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div>
+                <div class="kpi-value" id="kpi-attendance-rate">0%</div>
+                <div class="kpi-label">Today's Attendance</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div>
+                <div class="kpi-value" id="kpi-pending-questions">0</div>
+                <div class="kpi-label">Pending Solutions</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <div>
+                <div class="kpi-value" id="kpi-total-homework">0</div>
+                <div class="kpi-label">Active Homeworks</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h3>Teacher Modules</h3>
+            <span>All 8 modules from Teacher Dashboard</span>
+          </div>
+
+          <div class="module-grid">
+            <button class="module-card" onclick="navigate('student-attendance')">
+              <div class="module-icon c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+              <h4 data-i18n="attendance">Attendance</h4>
+              <p>Mark daily present &amp; absent students</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('teacher-homework')">
+              <div class="module-icon c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+              <h4 data-i18n="homework">Homework</h4>
+              <p>Assign class &amp; subject daily homework</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('student-add-mark')">
+              <div class="module-icon c-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+              <h4 data-i18n="result">Result &amp; Marks</h4>
+              <p>Add student exam marks &amp; GPA sheets</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('teacher-routine')">
+              <div class="module-icon c-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <h4 data-i18n="exam_routine">Exam Routine</h4>
+              <p>Create &amp; manage exam schedules</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('teacher-solution-list')">
+              <div class="module-icon c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <h4 data-i18n="solution">Solution</h4>
+              <p>Answer pending student questions</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('teacher-notice')">
+              <div class="module-icon c-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+              <h4 data-i18n="notice">Notice</h4>
+              <p>Publish school notices &amp; events</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('add-account')">
+              <div class="module-icon c-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
+              <h4 data-i18n="add_student">Add Student</h4>
+              <p>Enroll new student account &amp; profile</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('all-student')">
+              <div class="module-icon c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <h4 data-i18n="all_student">All Student</h4>
+              <p>Filter by semester &amp; view full profiles</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             6. STUDENT ATTENDANCE SCREEN (matches StudentAttendanceScreen)
+             ================================================================ -->
+        <section id="screen-student-attendance" class="screen">
+          <div class="screen-banner green">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+              <div>
+                <h2 id="att-semester-heading">Semester 7th — Attendance</h2>
+                <p id="att-date-display">Date : 24-12-2026</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <select id="att-semester-select" class="form-control" style="width:auto; background:rgba(255,255,255,0.95); color:#0f172a;" onchange="selectAttendanceSemester(this.value)">
+                <option value="all" selected>All Semesters (Grouped)</option>
+                <option value="1st">Semester 1st</option>
+                <option value="2nd">Semester 2nd</option>
+                <option value="3rd">Semester 3rd</option>
+                <option value="4th">Semester 4th</option>
+                <option value="5th">Semester 5th</option>
+                <option value="6th">Semester 6th</option>
+                <option value="7th">Semester 7th</option>
+                <option value="8th">Semester 8th</option>
+              </select>
+              <button class="btn btn-white btn-sm" onclick="markAllAttendance('present')">All Present</button>
+              <button class="btn btn-white btn-sm" onclick="markAllAttendance('absent')">All Absent</button>
+              <button class="btn btn-white btn-sm" onclick="saveAttendance()">Save Attendance</button>
+            </div>
+          </div>
+
+          <div id="att-semester-pills" class="filter-pills"></div>
+
+          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr); margin-bottom:20px;">
+            <div class="kpi-card">
+              <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+              <div><div class="kpi-value" id="att-total-count">0</div><div class="kpi-label">Total Students</div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="kpi-value" id="att-present-count">0</div><div class="kpi-label">Present</div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+              <div><div class="kpi-value" id="att-absent-count">0</div><div class="kpi-label">Absent</div></div>
+            </div>
+          </div>
+
+          <div class="attendance-table-wrap">
+            <table class="attendance-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Student ID</th>
+                  <th>Present</th>
+                  <th>Absent</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             7. TEACHER HOMEWORK SCREEN (matches TeacherHomeWorkScreen)
+             ================================================================ -->
+        <section id="screen-teacher-homework" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <div>
+                <h2>Homework Management</h2>
+                <p>Your Daily Homework — Assign and publish classwork directly to students</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <button class="btn btn-white btn-sm" onclick="navigate('student-homework')">View Published List →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Your Daily Homework</h3>
+                <p class="card-subtitle">Stay on top of your studies! Select semester, section, and subject to assign homework.</p>
+              </div>
+            </div>
+
+            <form id="teacher-homework-form">
+              <div class="form-grid cols-4" style="margin-bottom:18px;">
+                <div class="form-group">
+                  <label class="form-label">Class / Semester</label>
+                  <select id="hw-class" class="form-control" required>
+                    <option value="">Select Class</option>
+                    <option value="First Semester">First Semester</option>
+                    <option value="Second Semester">Second Semester</option>
+                    <option value="Third Semester">Third Semester</option>
+                    <option value="Fourth Semester">Fourth Semester</option>
+                    <option value="Fifth Semester">Fifth Semester</option>
+                    <option value="Sixth Semester">Sixth Semester</option>
+                    <option value="Seventh Semester">Seventh Semester</option>
+                    <option value="Eighth Semester">Eighth Semester</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Section</label>
+                  <select id="hw-section" class="form-control" required>
+                    <option value="">Select Section</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Subject</label>
+                  <select id="hw-subject" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Submission Deadline</label>
+                  <input id="hw-deadline" class="form-control" type="date" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Add Homeworks</label>
+                <textarea id="hw-text" class="form-control" rows="5" placeholder="Enter homework details, chapters, exercises, or submission instructions..." required></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:12px;">
+                <button type="reset" class="btn btn-outline">Reset</button>
+                <button type="submit" class="btn btn-primary">Submit Homework</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             8. ADD STUDENT MARKS SCREEN (matches StudentAddMarkScreen)
+             ================================================================ -->
+        <section id="screen-student-add-mark" class="screen">
+          <div class="screen-banner crimson">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+              <div>
+                <h2>Add Student Marks</h2>
+                <p>Record exam results and GPA for classes, sections, and subjects</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <button class="btn btn-white btn-sm" onclick="navigate('teacher-result')">View Published Results →</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="form-grid cols-4">
+              <div class="form-group">
+                <label class="form-label">Class</label>
+                <select id="mark-class" class="form-control">
+                  <option value="">Select Class</option>
+                  <option value="1st">1st</option><option value="2nd">2nd</option>
+                  <option value="3rd">3rd</option><option value="4th">4th</option>
+                  <option value="5th">5th</option><option value="6th">6th</option>
+                  <option value="7th" selected>7th</option><option value="8th">8th</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Section</label>
+                <select id="mark-section" class="form-control">
+                  <option value="">Select Section</option>
+                  <option value="A" selected>A</option><option value="B">B</option><option value="C">C</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Subject</label>
+                <select id="mark-subject" class="form-control">
+                  <option value="">Select Subject</option>
+                  <option value="Mathematics" selected>Mathematics</option>
+                  <option value="Science">Science</option>
+                  <option value="English">English</option>
+                  <option value="History">History</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Database Management System">Database Management System</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Exam</label>
+                <select id="mark-exam" class="form-control">
+                  <option value="">Select Exam</option>
+                  <option value="First Term">First Term</option>
+                  <option value="Mid Term">Mid Term</option>
+                  <option value="Final Exam" selected>Final Exam</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Student List</h3>
+                <p class="card-subtitle"><span id="mark-rows-count">1</span> Students ready for marks entry</p>
+              </div>
+              <button type="button" class="btn btn-soft btn-sm" onclick="addMarkRow()">+ Add Another Student</button>
+            </div>
+
+            <div id="mark-inputs-container"></div>
+
+            <div style="display:flex; justify-content:flex-end; margin-top:18px;">
+              <button type="button" class="btn btn-primary" onclick="submitMarks()">Save Marks</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             9. STUDENT RESULT GROUPED LIST (matches TeacherResultScreen)
+             ================================================================ -->
+        <section id="screen-teacher-result" class="screen">
+          <div class="screen-banner green">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+              <div>
+                <h2>Student Result</h2>
+                <p>All Student Result — Grouped by Class &amp; Examination</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <button id="btn-goto-add-mark" class="btn btn-white btn-sm" onclick="navigate('student-add-mark')">+ Add Marks</button>
+            </div>
+          </div>
+
+          <div id="result-groups-grid" class="result-group-grid"></div>
+        </section>
+
+        <!-- ================================================================
+             10. RESULT DETAILS SCREEN (matches ResultDeatils)
+             ================================================================ -->
+        <section id="screen-result-details" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <button class="btn btn-white btn-sm no-print" onclick="navigate('teacher-result')">← Back</button>
+              <div>
+                <h2 id="result-detail-title">7th - Final Exam</h2>
+                <p>Detailed GPA breakdown by student roll number</p>
+              </div>
+            </div>
+            <div class="screen-banner-right no-print">
+              <button class="btn btn-white btn-sm" onclick="window.print()">🖨️ Print / Export PDF</button>
+            </div>
+          </div>
+
+          <div class="card-header no-print">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="result-roll-search" class="form-control" type="text" placeholder="Search by roll no..." oninput="renderResultDetails()">
+            </div>
+            <span class="badge badge-green" id="result-detail-count">0 Results</span>
+          </div>
+
+          <div id="result-details-list"></div>
+        </section>
+
+        <!-- ================================================================
+             11. TEACHER EXAM ROUTINE SCREEN (matches TeacherRoutineScreen)
+             ================================================================ -->
+        <section id="screen-teacher-routine" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div>
+                <h2>Teacher Routine Screen</h2>
+                <p>Build exam schedules with Subject Name, Exam Date, Code, Class &amp; Day</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <button class="btn btn-white btn-sm" onclick="addRoutineRow()">+ Add More</button>
+              <button class="btn btn-teal btn-sm" onclick="saveRoutines()">Save Routine</button>
+            </div>
+          </div>
+
+          <div id="routine-editor-list"></div>
+
+          <div style="display:flex; gap:12px; margin-top:14px;">
+            <button class="btn btn-primary" onclick="addRoutineRow()">+ Add More</button>
+            <button class="btn btn-green" onclick="saveRoutines()">Publish Exam Routine</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             12. TEACHER SOLUTION QUESTION LIST (matches TeacherSolutionQuestionListScreen)
+             ================================================================ -->
+        <section id="screen-teacher-solution-list" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div>
+                <h2>Question List</h2>
+                <p>Review pending student questions and publish step-by-step solutions</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:26px;">
+            <div class="section-heading">
+              <h3 class="text-red">Pending Solutions (<span id="pending-sol-count">0</span>)</h3>
+              <span>Needs teacher response</span>
+            </div>
+            <div id="teacher-pending-questions"></div>
+          </div>
+
+          <div>
+            <div class="section-heading">
+              <h3 class="text-green">Completed Solutions (<span id="completed-sol-count">0</span>)</h3>
+              <span>Answered &amp; shared with students</span>
+            </div>
+            <div id="teacher-completed-questions"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             13. TEACHER SOLUTION REPLY SCREEN (matches TeacherSolutionScreen)
+             ================================================================ -->
+        <section id="screen-teacher-solution" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <button class="btn btn-white btn-sm" onclick="navigate('teacher-solution-list')">← Back</button>
+              <div>
+                <h2>Solution</h2>
+                <p id="teacher-sol-meta">Student Question Reply</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="background:var(--blue-soft); border-radius:14px; padding:18px; margin-bottom:20px;">
+              <div style="font-size:0.84rem; font-weight:700; color:var(--primary-blue); margin-bottom:4px;" id="teacher-sol-student">Name: Student</div>
+              <h3 style="font-size:1.15rem; margin-bottom:6px;" id="teacher-sol-qnum">Question #1</h3>
+              <p style="font-size:0.98rem; color:var(--text-primary);" id="teacher-sol-qtext"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="teacher-sol-textarea">Enter Details:</label>
+              <textarea id="teacher-sol-textarea" class="form-control" rows="8" placeholder="Write the detailed explanation or solution here..."></textarea>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-top:16px;">
+              <div>
+                <label class="file-upload-label">
+                  📎 Upload File
+                  <input type="file" id="teacher-sol-file" class="hidden" onchange="handleFilePreview(this, 'teacher-sol-file-name')">
+                </label>
+                <span id="teacher-sol-file-name" style="margin-left:10px; font-size:0.84rem; color:var(--text-muted);"></span>
+              </div>
+              <button class="btn btn-primary" onclick="submitTeacherSolution()">Send Solution</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             14. TEACHER NOTICE & EVENTS (matches TeacherNoticeScreen)
+             ================================================================ -->
+        <section id="screen-teacher-notice" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+              <div>
+                <h2>NOTICE AND EVENTS</h2>
+                <p>Broadcast official announcements and event notices to the whole school</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice-layout">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:16px;">Compose New Notice</h3>
+              <form id="teacher-notice-form">
+                <div class="sender-box">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label">Name</label>
+                      <input id="notice-name" class="form-control" type="text" placeholder="Enter Your Name" value="Md Mahabub Alam" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Profession</label>
+                      <input id="notice-profession" class="form-control" type="text" placeholder="Enter Your Profession" value="Senior Instructor (CSE)" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Enter Notice</label>
+                  <textarea id="notice-body" class="form-control" rows="7" placeholder="Write notice title and full announcement..." required></textarea>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                  <div>
+                    <label class="file-upload-label">
+                      🖼️ Upload Image
+                      <input type="file" accept="image/*" id="notice-image" class="hidden" onchange="handleFilePreview(this, 'notice-img-name')">
+                    </label>
+                    <span id="notice-img-name" style="margin-left:10px; font-size:0.84rem; color:var(--text-muted);"></span>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Send Notice</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Published Notices</h3>
+                <span class="badge badge-blue" id="notice-count-badge">0 Notices</span>
+              </div>
+              <div id="notice-feed-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             15. ADD STUDENT ACCOUNT (matches AddAccountScreen)
+             ================================================================ -->
+        <section id="screen-add-account" class="screen">
+          <div class="screen-banner teal">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
+              <div>
+                <h2>Add Account — Student Enrollment</h2>
+                <p>Register complete student academic, personal, and guardian records</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <button class="btn btn-white btn-sm" onclick="navigate('all-student')">View All Students →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="add-student-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Name</label>
+                  <input id="add-stu-name" class="form-control" type="text" placeholder="Enter Your Name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input id="add-stu-email" class="form-control" type="email" placeholder="Enter Your Email Address" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Student ID</label>
+                  <input id="add-stu-id" class="form-control" type="text" placeholder="Enter Your Student ID (e.g. STU-2026-019)" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Student Phone Number</label>
+                  <input id="add-stu-phone" class="form-control" type="tel" placeholder="Enter Your Student Phone Number" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Gender</label>
+                  <select id="add-stu-gender" class="form-control" required>
+                    <option value="">Select Your Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Class / Semester</label>
+                  <select id="add-stu-class" class="form-control" required>
+                    <option value="">Enter Your Class</option>
+                    <option value="1st">1st</option><option value="2nd">2nd</option>
+                    <option value="3rd">3rd</option><option value="4th">4th</option>
+                    <option value="5th">5th</option><option value="6th">6th</option>
+                    <option value="7th">7th</option><option value="8th">8th</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Father's Name</label>
+                  <input id="add-stu-father" class="form-control" type="text" placeholder="Enter Your Father's Name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mother's Name</label>
+                  <input id="add-stu-mother" class="form-control" type="text" placeholder="Enter Your Mother's Name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Date of Birth</label>
+                  <input id="add-stu-dob" class="form-control" type="date" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Religion</label>
+                  <select id="add-stu-religion" class="form-control" required>
+                    <option value="">Select Your Religion</option>
+                    <option value="Islam">Islam</option>
+                    <option value="Hinduism">Hinduism</option>
+                    <option value="Christianity">Christianity</option>
+                    <option value="Buddhism">Buddhism</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Blood Group</label>
+                  <select id="add-stu-blood" class="form-control" required>
+                    <option value="">Select Your Blood Group</option>
+                    <option value="A+">A+</option><option value="A-">A-</option>
+                    <option value="B+">B+</option><option value="B-">B-</option>
+                    <option value="O+">O+</option><option value="O-">O-</option>
+                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Guardian's Phone Number</label>
+                  <input id="add-stu-guardian" class="form-control" type="tel" placeholder="Enter Your Guardian's Phone Number" required>
+                </div>
+                <div class="form-group full">
+                  <label class="form-label">Address</label>
+                  <input id="add-stu-address" class="form-control" type="text" placeholder="Enter Your Address" required>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:22px;">
+                <button type="reset" class="btn btn-outline">Clear</button>
+                <button type="submit" class="btn btn-teal">Add Student</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             16. ALL STUDENTS SCREEN (matches AllStudentScreen)
+             ================================================================ -->
+        <section id="screen-all-student" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <div>
+                <h2>All Student</h2>
+                <p>Browse enrolled students by semester and inspect full profiles</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <button class="btn btn-white btn-sm" onclick="navigate('add-account')">+ Add Student</button>
+            </div>
+          </div>
+
+          <div id="semester-filter-pills" class="filter-pills"></div>
+
+          <div class="card-header">
+            <h3 id="all-student-heading" class="card-title">All Student (0)</h3>
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="student-search-input" class="form-control" type="text" placeholder="Search by name or student ID..." oninput="renderAllStudents()">
+            </div>
+          </div>
+
+          <div id="all-student-grid" class="student-cards-grid"></div>
+        </section>
+
+        <!-- ================================================================
+             17. STUDENT DETAILS VIEW (matches StudentDeatilesView)
+             ================================================================ -->
+        <section id="screen-student-details" class="screen">
+          <div class="card-header">
+            <button class="btn btn-outline btn-sm" onclick="navigate('all-student')">← Back to All Students</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="confirmDeleteCurrentStudent()">🗑️ Delete Student</button>
+          </div>
+
+          <div class="student-profile-hero">
+            <div class="student-avatar-xl" id="detail-stu-avatar">S</div>
+            <h2 id="detail-stu-name" style="font-size:1.55rem; font-weight:800;">Student Name</h2>
+            <div style="margin-top:10px;">
+              <span class="badge badge-blue" id="detail-stu-badge">ID: N/A | Class: N/A</span>
+            </div>
+          </div>
+
+          <div class="info-sections-grid">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:14px;">Personal Information</h3>
+              <div class="info-row"><span>Date of Birth</span><strong id="detail-dob">N/A</strong></div>
+              <div class="info-row"><span>Gender</span><strong id="detail-gender">N/A</strong></div>
+              <div class="info-row"><span>Blood Group</span><strong id="detail-blood">N/A</strong></div>
+              <div class="info-row"><span>Religion</span><strong id="detail-religion">N/A</strong></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:14px;">Family Information</h3>
+              <div class="info-row"><span>Father's Name</span><strong id="detail-father">N/A</strong></div>
+              <div class="info-row"><span>Mother's Name</span><strong id="detail-mother">N/A</strong></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:14px;">Contact &amp; Address</h3>
+              <div class="info-row"><span>Student Phone</span><strong id="detail-phone">N/A</strong></div>
+              <div class="info-row"><span>Guardian Phone</span><strong id="detail-guardian">N/A</strong></div>
+              <div class="info-row"><span>Email</span><strong id="detail-email">N/A</strong></div>
+              <div class="info-row"><span>Address</span><strong id="detail-address">N/A</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             18. STUDENT DASHBOARD (matches StudentDashbordScreen)
+             ================================================================ -->
+        <section id="screen-student-dashboard" class="screen">
+          <div class="welcome-hero">
+            <div class="welcome-hero-text">
+              <div class="welcome-pill">Student Portal • Semester 7th</div>
+              <h2 data-i18n="welcome_back">Welcome Back!</h2>
+              <div class="lead" data-i18n="stay_updated_academic">Stay updated with your academic activities.</div>
+              <p data-i18n="dashboard_message">Here you can find your daily classes, upcoming assignments, and important school announcements. Keep up the great work!</p>
+            </div>
+            <div class="welcome-hero-crest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h3>Student Modules</h3>
+            <span>All 6 modules from Student Dashboard</span>
+          </div>
+
+          <div class="module-grid cols-3" style="margin-bottom:28px;">
+            <button class="module-card" onclick="navigate('student-my-attendance')">
+              <div class="module-icon c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+              <h4 data-i18n="attendance">Attendance</h4>
+              <p>Track your semester attendance record</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('student-homework')">
+              <div class="module-icon c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <h4 data-i18n="homework">Homework</h4>
+              <p>View daily assignments &amp; deadlines</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('teacher-result')">
+              <div class="module-icon c-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+              <h4 data-i18n="result">Result</h4>
+              <p>Check exam GPA &amp; download transcripts</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('student-routine')">
+              <div class="module-icon c-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <h4 data-i18n="exam_routine">Exam Routine</h4>
+              <p>View upcoming exam dates &amp; codes</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('student-solution')">
+              <div class="module-icon c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <h4 data-i18n="solution">Solution</h4>
+              <p>Ask questions &amp; read teacher answers</p>
+            </button>
+
+            <button class="module-card" onclick="navigate('student-quiz')">
+              <div class="module-icon c-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <h4 data-i18n="quiz">Quiz</h4>
+              <p>Practice interactive academic quizzes</p>
+            </button>
+          </div>
+
+          <!-- Latest School Notices for Student -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Latest School Notices</h3>
+              <span class="badge badge-teal">Live Updates</span>
+            </div>
+            <div id="student-dashboard-notices"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             19. STUDENT MY ATTENDANCE SUMMARY
+             ================================================================ -->
+        <section id="screen-student-my-attendance" class="screen">
+          <div class="screen-banner green">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div>
+                <h2>My Attendance Record</h2>
+                <p>Semester 7th • Section A • Academic Session 2026</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="kpi-card">
+              <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="kpi-value">42 Days</div><div class="kpi-label">Days Present</div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+              <div><div class="kpi-value">4 Days</div><div class="kpi-label">Days Absent</div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>
+              <div><div class="kpi-value">91.3%</div><div class="kpi-label">Attendance Rate</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:14px;">Recent Attendance Log</h3>
+            <div class="info-row"><span>24 Dec 2026 — Web Development</span><span class="badge badge-green">Present</span></div>
+            <div class="info-row"><span>23 Dec 2026 — Database Management System</span><span class="badge badge-green">Present</span></div>
+            <div class="info-row"><span>22 Dec 2026 — Software Engineering</span><span class="badge badge-green">Present</span></div>
+            <div class="info-row"><span>21 Dec 2026 — Network Administration</span><span class="badge badge-red">Absent</span></div>
+            <div class="info-row"><span>20 Dec 2026 — Data Structure &amp; Algorithm</span><span class="badge badge-green">Present</span></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             20. STUDENT HOMEWORK LIST (matches StudentHomeWorkScreen)
+             ================================================================ -->
+        <section id="screen-student-homework" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <div>
+                <h2>Student Home Work</h2>
+                <p>Click any homework card to view complete assignment details &amp; print</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="student-homework-grid" class="homework-grid"></div>
+        </section>
+
+        <!-- ================================================================
+             21. STUDENT HOMEWORK DETAILS (matches StudentHomeWorkDeatils)
+             ================================================================ -->
+        <section id="screen-student-homework-details" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <button class="btn btn-white btn-sm no-print" onclick="navigate('student-homework')">← Back</button>
+              <div>
+                <h2>Student Home Work Details</h2>
+                <p id="hw-detail-subtitle">Homework Assignment</p>
+              </div>
+            </div>
+            <div class="screen-banner-right no-print">
+              <button class="btn btn-white btn-sm" onclick="window.print()">🖨️ Print Homework</button>
+            </div>
+          </div>
+
+          <div class="hw-detail-meta">
+            <div><span>Subject</span><strong id="hw-d-subject">-</strong></div>
+            <div><span>Class</span><strong id="hw-d-class">-</strong></div>
+            <div><span>Section</span><strong id="hw-d-section">-</strong></div>
+            <div><span>Deadline</span><strong id="hw-d-deadline">-</strong></div>
+            <div><span>Created At</span><strong id="hw-d-created">-</strong></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" id="hw-d-index-label" style="margin-bottom:12px;">Homework : #1</h3>
+            <p id="hw-d-content" style="font-size:1.04rem; line-height:1.75; color:var(--text-primary);"></p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             22. STUDENT EXAM ROUTINE VIEW
+             ================================================================ -->
+        <section id="screen-student-routine" class="screen">
+          <div class="screen-banner teal">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div>
+                <h2>Exam Routine</h2>
+                <p>Published examination dates, subject codes, and days</p>
+              </div>
+            </div>
+            <div class="screen-banner-right no-print">
+              <button class="btn btn-white btn-sm" onclick="window.print()">🖨️ Print Routine</button>
+            </div>
+          </div>
+
+          <div class="attendance-table-wrap">
+            <table class="attendance-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Subject Name</th>
+                  <th>Subject Code</th>
+                  <th>Class / Semester</th>
+                  <th>Exam Date</th>
+                  <th>Day</th>
+                </tr>
+              </thead>
+              <tbody id="student-routine-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             23. STUDENT SOLUTION QUESTION LIST (matches StudentSolutionScreen)
+             ================================================================ -->
+        <section id="screen-student-solution" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div>
+                <h2>Question List</h2>
+                <p>Ask academic questions, edit or delete them, and view teacher solutions</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <button class="btn btn-teal btn-sm" onclick="openAskQuestion()">+ Ask Question</button>
+            </div>
+          </div>
+
+          <div id="student-questions-list"></div>
+        </section>
+
+        <!-- ================================================================
+             24. STUDENT ASK / EDIT QUESTION (matches StudentAddQuestion & EditeQuestionStudent)
+             ================================================================ -->
+        <section id="screen-student-add-question" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <button class="btn btn-white btn-sm" onclick="navigate('student-solution')">← Back</button>
+              <div>
+                <h2 id="ask-q-title">ASK QUESTION</h2>
+                <p>Submit your question directly to your subject teacher</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="student-question-form">
+              <input type="hidden" id="edit-question-id">
+              <div class="form-group">
+                <label class="form-label" for="student-q-text">Write Your Question</label>
+                <textarea id="student-q-text" class="form-control" rows="7" placeholder="Write your question clearly so your teacher can give a complete solution..." required></textarea>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-top:16px;">
+                <div>
+                  <label class="file-upload-label">
+                    📎 Upload File
+                    <input type="file" id="student-q-file" class="hidden" onchange="handleFilePreview(this, 'student-q-file-name')">
+                  </label>
+                  <span id="student-q-file-name" style="margin-left:10px; font-size:0.84rem; color:var(--text-muted);"></span>
+                </div>
+                <button type="submit" id="ask-q-submit-btn" class="btn btn-primary">ASK QUESTION</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             25. STUDENT SOLUTION DETAILS (matches StudentDeatilsSolution)
+             ================================================================ -->
+        <section id="screen-student-details-solution" class="screen">
+          <div class="screen-banner blue">
+            <div class="screen-banner-left">
+              <button class="btn btn-white btn-sm no-print" onclick="navigate('student-solution')">← Back</button>
+              <div>
+                <h2>Question Solution From Teacher</h2>
+                <p>Verified teacher explanation and downloadable answer sheet</p>
+              </div>
+            </div>
+            <div class="screen-banner-right no-print">
+              <button class="btn btn-white btn-sm" onclick="shareStudentAnswer()">🖨️ Share / Download Answer</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="margin-bottom:18px;">
+              <span class="badge badge-blue" id="stu-sol-qnum">Question #1</span>
+              <h3 id="stu-sol-qtext" style="font-size:1.2rem; margin-top:10px;"></h3>
+            </div>
+            <hr style="border:none; border-top:1px solid var(--border-color); margin:18px 0;">
+            <div>
+              <h4 style="font-size:0.95rem; color:var(--teal-dark); margin-bottom:10px;">Teacher's Answer</h4>
+              <p id="stu-sol-answer" style="font-size:1rem; line-height:1.75; white-space:pre-line;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             26. STUDENT QUIZ SCREEN (from Student Dashboard Quiz module)
+             ================================================================ -->
+        <section id="screen-student-quiz" class="screen">
+          <div class="screen-banner teal">
+            <div class="screen-banner-left">
+              <div class="banner-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div>
+                <h2>Academic Quick Quiz</h2>
+                <p>Test your knowledge across core subjects</p>
+              </div>
+            </div>
+            <div class="screen-banner-right">
+              <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff; font-size:0.9rem;" id="quiz-score-badge">Score: 0 / 0</span>
+              <button class="btn btn-white btn-sm" onclick="resetQuiz()">Restart Quiz</button>
+            </div>
+          </div>
+
+          <div class="card" id="quiz-container"></div>
+        </section>
+
+        <!-- ================================================================
+             27. PROFILE & SETTINGS SCREEN (matches ProfileScreen + Student Drawer)
+             ================================================================ -->
+        <section id="screen-profile" class="screen">
+          <div class="profile-layout">
+            <div class="student-profile-hero" style="margin-bottom:0;">
+              <div class="student-avatar-xl" id="profile-avatar">MA</div>
+              <h2 id="profile-name">Md Mahabub Alam</h2>
+              <p class="text-muted" id="profile-email">mahabub.alam@school.edu</p>
+              <div style="margin-top:12px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                <span class="badge badge-blue" id="profile-role-badge">Teacher Account</span>
+                <span class="badge badge-teal">Active Session</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px;" data-i18n="settings_title">Settings</h3>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4 data-i18n="theme">Interface Theme</h4>
+                  <p>Switch between crisp Light Mode and Dark Mode</p>
+                </div>
+                <div class="segmented-control">
+                  <button id="theme-btn-light" class="active" onclick="setTheme('light')">Light Mode</button>
+                  <button id="theme-btn-dark" onclick="setTheme('dark')">Dark Mode</button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4 data-i18n="language">System Language</h4>
+                  <p>Translate key portal interface headings</p>
+                </div>
+                <div class="segmented-control">
+                  <button id="lang-btn-en" class="active" onclick="setLanguage('en')">English</button>
+                  <button id="lang-btn-bn" onclick="setLanguage('bn')">বাংলা</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px;">Institution Information</h3>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4 data-i18n="profile_of_school">Profile of School</h4>
+                  <p>About our campus, vision, and academic departments</p>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="openInfoModal('school')">View</button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4 data-i18n="profile_of_publication">Profile of Publication</h4>
+                  <p>Academic journals, syllabi, and study materials</p>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="openInfoModal('publication')">View</button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4 data-i18n="emergency_contacts">Emergency Contacts</h4>
+                  <p>Principal office, medical desk, and campus helpline</p>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="openInfoModal('emergency')">View</button>
+              </div>
+            </div>
+
+            <button class="btn btn-danger-soft btn-block" onclick="openLogoutModal()" data-i18n="logout">Log Out</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation & Info Modal -->
+  <div id="app-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modal-title">Confirmation</h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Supabase JS Client (Connected to same DB as Flutter App) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
 </body>
 </html>
